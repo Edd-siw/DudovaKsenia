@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Избранное</title>
+</head>
+<body>
+    <h1>Избранные фильмы</h1>
+    <a href="/">На главную</a>
+    <hr>
+    
+    {% if movies %}
+        {% for movie in movies %}
+            <h2>{{ movie.title }}</h2>
+            <p>Год: {{ movie.year }} | Жанр: {{ movie.genre }} | Рейтинг: {{ movie.rating }}</p>
+            <a href="/remove/{{ movie.id }}">Удалить из избранного</a>
+            <hr>
+        {% endfor %}
+        <a href="/clear" style="color: red;">Очистить избранное</a>
+    {% else %}
+        <p>Вы пока ничего не добавили.</p>
+    {% endif %}
+</body>
+</html>
