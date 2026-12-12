@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Jinja условия</title>
+</head>
+<body>
+    <h2>Среднее число</h2>
+    {% if (a >= b and a <= c) or (a <= b and a >= c) %}
+        <p>{{ a }}</p>
+    {% elif (b >= a and b <= c) or (b <= a and b >= c) %}
+        <p>{{ b }}</p>
+    {% else %}
+        <p>{{ c }}</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Калькулятор</h2>
+    {% if num1 is defined and op is defined and num2 is defined %}
+        {% if op == '+' %}
+            <p>{{ num1 + num2 }}</p>
+        {% elif op == '-' %}
+            <p>{{ num1 - num2 }}</p>
+        {% elif op == '*' %}
+            <p>{{ num1 * num2 }}</p>
+        {% elif op == '**' %}
+            <p>{{ num1 ** num2 }}</p>
+        {% elif op == ':' %}
+            {% if num2 == 0 %}
+                <p>Ошибка</p>
+            {% else %}
+                <p>{{ num1 / num2 }}</p>
+            {% endif %}
+        {% else %}
+            <p>Ошибка</p>
+        {% endif %}
+    {% else %}
+        <p>Введите данные для калькулятора в адресную строку: /7/*/2/</p>
+    {% endif %}
+</body>
+</html>
