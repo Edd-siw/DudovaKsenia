@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Jinja2</title>
+</head>
+<body>
+    <h2>Задание 1</h2>
+    <p>{{ text }}</p>
+    <p>Число: {{ number }}</p>
+
+    <hr>
+
+    <h2>Задание 2</h2>
+    {% if r %}
+        <p>Площадь круга с радиусом {{ r }} равна {{ pi * r * r }}</p>
+    {% else %}
+        <p>Добавьте радиус в адресную строку: /circle/2.34</p>
+    {% endif %}
+</body>
+</html>
